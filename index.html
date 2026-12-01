@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTER SCHOOL WAR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>⚔ INTER SCHOOL WAR ⚔</h1><p>ONE NATION • SIX SCHOOLS • ONE CHAMPION</p></header>
+<main>
+<section id="home" class="screen active panel intro">
+ <div class="mark">🥊🇬🇭</div><h2>THE WAR BEGINS!</h2>
+ <p class="note">Choose your school. Pick your fighter. Defend your school’s honour!</p>
+ <button onclick="show('schools')">START GAME</button>
+</section>
+<section id="schools" class="screen panel">
+ <div class="row"><button class="secondary" onclick="show('home')">← HOME</button><span class="note">STEP 1 — CHOOSE YOUR SCHOOL</span></div>
+ <h2>SELECT YOUR SCHOOL</h2><div id="schoolGrid" class="grid"></div>
+</section>
+<section id="fighters" class="screen panel">
+ <div class="row"><button class="secondary" onclick="show('schools')">← SCHOOLS</button><span class="note">STEP 2 — CHOOSE YOUR FIGHTER</span></div>
+ <h2 id="schoolHeading">SELECT YOUR FIGHTER</h2><div id="fighterGrid" class="grid"></div>
+ <p class="note" style="margin-top:15px">Choose a fighter to enter the arena. Your opponent will be selected from another school.</p>
+</section>
+<section id="game" class="screen panel">
+ <div class="row"><button class="secondary" onclick="quitFight()">← QUIT FIGHT</button><span class="note">BEST OF ONE • PLAYER VS COMPUTER</span></div>
+ <div class="hud">
+  <div><div class="name" id="p1name">PLAYER</div><div class="bar"><div id="p1health" class="health"></div></div></div>
+  <div class="timer" id="timer">60</div>
+  <div><div class="name" id="p2name" style="text-align:right">CPU</div><div class="bar"><div id="p2health" class="health" style="margin-left:auto"></div></div></div>
+ </div>
+ <div id="arena"><canvas id="fightCanvas" width="900" height="430"></canvas></div>
+ <div class="controls">
+  <div class="controlgroup">
+   <button class="control" data-key="left">◀ LEFT</button><button class="control" data-key="right">RIGHT ▶</button>
+  </div>
+  <div class="controlgroup">
+   <button class="control" data-key="block">BLOCK</button><button class="control attack" data-key="punch">PUNCH</button><button class="control attack" data-key="kick">KICK</button><button class="control special" data-key="special">SPECIAL</button>
+  </div>
+ </div>
+ <p class="note">Keyboard: A/D or ←/→ move • J punch • K kick • L special • hold Space to block. On phones, use the buttons.</p>
+ <div id="result"><h2 id="resultTitle"></h2><p id="resultText"></p><br><button onclick="rematch()">REMATCH</button> <button class="secondary" onclick="quitFight()">CHOOSE SCHOOL</button></div>
+</section>
+</main>
+<footer>INTER SCHOOL WAR • Original fan-made prototype • Fictional characters</footer>
+<script src="game.js"></script>
+</body>
+</html>
