@@ -3,47 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101116">
 <title>INTER SCHOOL WAR</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><h1>⚔ INTER SCHOOL WAR ⚔</h1><p>ONE NATION • SIX SCHOOLS • ONE CHAMPION</p></header>
+<header>
+  <div class="brand-mark">⚔</div>
+  <div><h1>INTER SCHOOL WAR</h1><p>ONE NATION • SIX SCHOOLS • ONE CHAMPION</p></div>
+</header>
 <main>
 <section id="home" class="screen active panel intro">
- <div class="mark">🥊🇬🇭</div><h2>THE WAR BEGINS!</h2>
- <p class="note">Choose your school. Pick your fighter. Defend your school’s honour!</p>
- <button onclick="show('schools')">START GAME</button>
+  <div class="hero-emblem">🥊🇬🇭</div>
+  <p class="eyebrow">THE ULTIMATE SCHOOL SHOWDOWN</p>
+  <h2>THE WAR BEGINS!</h2>
+  <p class="note">Choose your school, select your champion and fight your way to the top.</p>
+  <button class="primary big" onclick="show('schools')">START TOURNAMENT</button>
+  <div class="feature-strip"><span>🏆 5 battles</span><span>🥊 Best of 3 rounds</span><span>📱 Mobile controls</span></div>
 </section>
+
 <section id="schools" class="screen panel">
- <div class="row"><button class="secondary" onclick="show('home')">← HOME</button><span class="note">STEP 1 — CHOOSE YOUR SCHOOL</span></div>
- <h2>SELECT YOUR SCHOOL</h2><div id="schoolGrid" class="grid"></div>
+  <div class="section-top"><button class="secondary" onclick="show('home')">← HOME</button><span class="eyebrow">STEP 1 OF 2</span></div>
+  <h2>CHOOSE YOUR SCHOOL</h2>
+  <p class="note">Represent your school throughout the tournament.</p>
+  <div id="schoolGrid" class="grid"></div>
 </section>
+
 <section id="fighters" class="screen panel">
- <div class="row"><button class="secondary" onclick="show('schools')">← SCHOOLS</button><span class="note">STEP 2 — CHOOSE YOUR FIGHTER</span></div>
- <h2 id="schoolHeading">SELECT YOUR FIGHTER</h2><div id="fighterGrid" class="grid"></div>
- <p class="note" style="margin-top:15px">Choose a fighter to enter the arena. Your opponent will be selected from another school.</p>
+  <div class="section-top"><button class="secondary" onclick="show('schools')">← SCHOOLS</button><span class="eyebrow">STEP 2 OF 2</span></div>
+  <h2 id="schoolHeading">CHOOSE YOUR FIGHTER</h2>
+  <p class="note">Every fighter has a different style. Pick your champion wisely.</p>
+  <div id="fighterGrid" class="grid"></div>
 </section>
+
 <section id="game" class="screen panel">
- <div class="row"><button class="secondary" onclick="quitFight()">← QUIT FIGHT</button><span class="note">BEST OF ONE • PLAYER VS COMPUTER</span></div>
- <div class="hud">
-  <div><div class="name" id="p1name">PLAYER</div><div class="bar"><div id="p1health" class="health"></div></div></div>
-  <div class="timer" id="timer">60</div>
-  <div><div class="name" id="p2name" style="text-align:right">CPU</div><div class="bar"><div id="p2health" class="health" style="margin-left:auto"></div></div></div>
- </div>
- <div id="arena"><canvas id="fightCanvas" width="900" height="430"></canvas></div>
- <div class="controls">
-  <div class="controlgroup">
-   <button class="control" data-key="left">◀ LEFT</button><button class="control" data-key="right">RIGHT ▶</button>
+  <div class="game-top">
+    <button class="secondary small" onclick="confirmQuit()">QUIT TO MENU</button>
+    <div class="tournament-info"><span id="stageLabel">TOURNAMENT BATTLE 1 / 5</span><span id="roundLabel">ROUND 1</span></div>
+    <button class="secondary small" onclick="toggleSound()" id="soundButton">🔊 SOUND ON</button>
   </div>
-  <div class="controlgroup">
-   <button class="control" data-key="block">BLOCK</button><button class="control attack" data-key="punch">PUNCH</button><button class="control attack" data-key="kick">KICK</button><button class="control special" data-key="special">SPECIAL</button>
+  <div class="hud">
+    <div class="fighter-hud">
+      <div class="fighter-name" id="p1name">PLAYER</div>
+      <div class="bar"><div id="p1health" class="health"></div></div>
+      <div class="meter"><div id="p1meter" class="meter-fill"></div></div>
+      <div class="round-pips" id="p1pips"></div>
+    </div>
+    <div class="timer-box"><div id="timer">60</div><small>TIME</small></div>
+    <div class="fighter-hud right">
+      <div class="fighter-name" id="p2name">RIVAL</div>
+      <div class="bar"><div id="p2health" class="health"></div></div>
+      <div class="meter"><div id="p2meter" class="meter-fill"></div></div>
+      <div class="round-pips" id="p2pips"></div>
+    </div>
   </div>
- </div>
- <p class="note">Keyboard: A/D or ←/→ move • J punch • K kick • L special • hold Space to block. On phones, use the buttons.</p>
- <div id="result"><h2 id="resultTitle"></h2><p id="resultText"></p><br><button onclick="rematch()">REMATCH</button> <button class="secondary" onclick="quitFight()">CHOOSE SCHOOL</button></div>
+  <div id="arena"><canvas id="fightCanvas" width="960" height="500" aria-label="Fighting game arena"></canvas>
+    <div id="roundBanner" class="round-banner">ROUND 1</div>
+  </div>
+  <div class="controls">
+    <div class="controlgroup movement">
+      <button class="control move" data-key="left">◀<small>LEFT</small></button>
+      <button class="control move" data-key="right">▶<small>RIGHT</small></button>
+      <button class="control move" data-key="jump">⬆<small>JUMP</small></button>
+    </div>
+    <div class="controlgroup attacks">
+      <button class="control defend" data-key="block">🛡<small>BLOCK</small></button>
+      <button class="control attack" data-key="punch">👊<small>PUNCH</small></button>
+      <button class="control attack" data-key="kick">🦶<small>KICK</small></button>
+      <button class="control special" data-key="special">✦<small>SPECIAL</small></button>
+    </div>
+  </div>
+  <p class="note controls-help">Keyboard: A/D or ←/→ move • W/↑ jump • J punch • K kick • L special • hold Space to block.</p>
+  <div id="roundResult" class="result-overlay" hidden>
+    <div class="result-card"><div id="resultIcon" class="result-icon">🏆</div><h2 id="resultTitle">ROUND WON!</h2><p id="resultText"></p><button id="resultAction" class="primary" onclick="continueAfterRound()">NEXT ROUND</button></div>
+  </div>
+</section>
+
+<section id="gameover" class="screen panel gameover">
+  <div class="hero-emblem" id="gameoverIcon">🏆</div>
+  <p class="eyebrow">INTER SCHOOL WAR</p>
+  <h2 id="gameoverTitle">TOURNAMENT COMPLETE</h2>
+  <p id="gameoverText" class="note"></p>
+  <div id="championStats" class="champion-stats"></div>
+  <button class="primary big" onclick="restartTournament()">PLAY AGAIN</button>
+  <button class="secondary" onclick="show('home')">MAIN MENU</button>
 </section>
 </main>
-<footer>INTER SCHOOL WAR • Original fan-made prototype • Fictional characters</footer>
+<footer>INTER SCHOOL WAR • Original Ghanaian school fighting game prototype</footer>
 <script src="game.js"></script>
 </body>
 </html>
