@@ -130,7 +130,7 @@ function drawStage(){
 function drawFighter(f){
  ctx.save();
  ctx.translate(f.x,f.y);
- ctx.scale(f.face,1);
+ ctx.scale(f.face*1.12,1.12);
  const moving=Math.abs(f.vx)>.3&&f.grounded;
  const airborne=!f.grounded;
  const attacking=f.attackFrame>0;
