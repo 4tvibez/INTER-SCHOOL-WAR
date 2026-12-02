@@ -9,6 +9,7 @@ const schools=[
 ];
 const $=id=>document.getElementById(id);
 const canvas=$("fightCanvas"),ctx=canvas.getContext("2d");
+const arenaBackground=new Image();arenaBackground.src="assets/inter-schools-arena.svg";
 const keys={left:false,right:false,jump:false,block:false,punch:false,kick:false,special:false};
 let chosenSchool=null,chosenFighter=null,player=null,cpu=null,raf=0,timerLoop=0,running=false,roundActive=false;
 let roundNumber=1,playerRounds=0,cpuRounds=0,timeLeft=60,tournamentIndex=0,opponents=[],soundOn=true,audioCtx=null,lastCpuAction=0,frame=0,roundStartDelay=0;
@@ -68,64 +69,16 @@ function updateArenaLabel(){
  $("arenaLabel").textContent=isFinal?"🏆 INTER-SCHOOLS CHAMPIONSHIP STADIUM":"🏫 "+cpu.school+" SCHOOL GROUNDS";
 }
 function drawStage(){
- const isFinal=tournamentIndex===4;
- const rival=cpu?cpu.school:"RIVAL SCHOOL";
- // Sky and distant environment
- const sky=ctx.createLinearGradient(0,0,0,500);
- sky.addColorStop(0,isFinal?"#172d50":"#6b9db8");
- sky.addColorStop(.55,isFinal?"#718da0":"#d4b27c");
- sky.addColorStop(1,"#18251e");
- ctx.fillStyle=sky;ctx.fillRect(0,0,960,500);
- // Sunlight and distant trees
- ctx.fillStyle="#f8d58a";ctx.beginPath();ctx.arc(820,78,34,0,Math.PI*2);ctx.fill();
- for(let i=0;i<13;i++){const x=i*82-15,h=55+(i*37%55);ctx.fillStyle=i%2?"#244b37":"#315c3b";ctx.fillRect(x,260-h,12,h);ctx.beginPath();ctx.arc(x+6,250-h,25,0,Math.PI*2);ctx.fill()}
- if(isFinal){
-   // Inter-schools stadium: grandstands, roof, crowd and running track
-   ctx.fillStyle="#263b52";ctx.fillRect(0,135,960,210);
-   ctx.fillStyle="#101e30";ctx.beginPath();ctx.moveTo(0,150);ctx.lineTo(95,65);ctx.lineTo(865,65);ctx.lineTo(960,150);ctx.closePath();ctx.fill();
-   ctx.fillStyle="#d4a84f";ctx.fillRect(0,148,960,9);
-   for(let row=0;row<5;row++)for(let i=0;i<64;i++){
-     const x=i*15+(row%2)*7,y=180+row*27;
-     ctx.fillStyle=["#e7bd5d","#e9e9e9","#c84c45","#4d9bc6","#55a66c"][((i*3+row*7)%5)];
-     ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();
-   }
-   ctx.fillStyle="#e7c16b";ctx.fillRect(275,105,410,38);
-   ctx.fillStyle="#172033";ctx.font="900 22px Arial";ctx.textAlign="center";ctx.fillText("GHANA INTER-SCHOOLS",480,132);
-   ctx.fillStyle="#a83f37";ctx.fillRect(0,345,960,155);
-   ctx.fillStyle="#c9a46a";ctx.fillRect(0,345,960,10);
-   ctx.strokeStyle="#f4e5bd";ctx.lineWidth=5;ctx.strokeRect(90,365,780,120);
-   ctx.beginPath();ctx.ellipse(480,425,100,52,0,0,Math.PI*2);ctx.stroke();
-   ctx.fillStyle="#f4e5bd";ctx.fillRect(72,390,8,52);ctx.fillRect(880,390,8,52);
-   ctx.fillStyle="#fff";ctx.font="bold 15px Arial";ctx.fillText("CHAMPIONSHIP ARENA",480,480);
+ if(arenaBackground.complete&&arenaBackground.naturalWidth){
+   ctx.drawImage(arenaBackground,0,0,960,500);
  }else{
-   // School compound with classroom blocks, windows and school sign
-   ctx.fillStyle="#b6a27b";ctx.fillRect(0,230,960,120);
-   ctx.fillStyle="#d7d0b7";ctx.fillRect(70,135,820,210);
-   ctx.fillStyle="#9d493b";ctx.fillRect(55,125,850,24);
-   ctx.fillStyle="#6f4935";ctx.fillRect(90,165,780,180);
-   for(let row=0;row<2;row++)for(let col=0;col<9;col++){
-     const x=112+col*84,y=185+row*75;
-     ctx.fillStyle="#a8d3df";ctx.fillRect(x,y,48,42);
-     ctx.strokeStyle="#e7e0cb";ctx.lineWidth=4;ctx.strokeRect(x,y,48,42);
-     ctx.fillStyle="#71533d";ctx.fillRect(x+21,y,5,42);ctx.fillRect(x,y+19,48,4);
-   }
-   ctx.fillStyle="#e5bd62";ctx.fillRect(310,153,340,32);
-   ctx.fillStyle="#29251f";ctx.font="900 19px Arial";ctx.textAlign="center";ctx.fillText(rival+" • SCHOOL",480,176);
-   ctx.fillStyle="#276d42";ctx.fillRect(0,345,960,155);
-   ctx.fillStyle="#c9a46a";ctx.fillRect(0,345,960,9);
-   // painted court markings
-   ctx.strokeStyle="#f1e7c9";ctx.lineWidth=4;ctx.strokeRect(90,365,780,120);
-   ctx.beginPath();ctx.moveTo(480,365);ctx.lineTo(480,485);ctx.stroke();
-   ctx.beginPath();ctx.arc(480,425,54,0,Math.PI*2);ctx.stroke();
-   // school flags
-   [120,840].forEach((x,i)=>{ctx.fillStyle="#ddd";ctx.fillRect(x,75,5,90);ctx.fillStyle=i?"#e3b13d":"#bd403c";ctx.beginPath();ctx.moveTo(x+5,80);ctx.lineTo(x+55,94);ctx.lineTo(x+5,110);ctx.closePath();ctx.fill()});
+   const sky=ctx.createLinearGradient(0,0,0,500);sky.addColorStop(0,"#0877ed");sky.addColorStop(1,"#cda36f");ctx.fillStyle=sky;ctx.fillRect(0,0,960,500);
  }
- // Ground plane and arena branding
- ctx.fillStyle="#0003";ctx.fillRect(0,345,960,155);
- ctx.fillStyle="#fff";ctx.font="900 42px Arial";ctx.textAlign="center";ctx.shadowColor="#000";ctx.shadowBlur=7;
- ctx.fillText("INTER SCHOOL WAR",480,48);ctx.shadowBlur=0;
- ctx.fillStyle="#ffe2a0";ctx.font="bold 15px Arial";ctx.fillText(isFinal?"THE GRAND FINAL • GHANA":"SCHOOL GROUNDS • GHANA",480,72);
- ctx.font="bold 12px Arial";ctx.fillText(chosenSchool.name,220,112);ctx.fillText(rival,740,112);
+ // Arena lighting and court depth
+ const glow=ctx.createRadialGradient(480,250,20,480,250,440);glow.addColorStop(0,"#fff2");glow.addColorStop(1,"#0005");ctx.fillStyle=glow;ctx.fillRect(0,0,960,500);
+ ctx.fillStyle="#fff";ctx.font="italic 900 35px Arial";ctx.textAlign="center";ctx.shadowColor="#000";ctx.shadowBlur=9;ctx.fillText("INTER SCHOOL WAR",480,48);ctx.shadowBlur=0;
+ ctx.fillStyle="#ffe2a0";ctx.font="bold 13px Arial";ctx.fillText(tournamentIndex===4?"THE GRAND FINAL • GHANA":"SCHOOL CHAMPIONSHIP • GHANA",480,70);
+ ctx.font="900 12px Arial";ctx.fillText(chosenSchool.name,220,112);ctx.fillText(cpu?cpu.school:"RIVAL SCHOOL",740,112);
 }
 function drawFighter(f){
  ctx.save();
